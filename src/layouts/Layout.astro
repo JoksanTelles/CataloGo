@@ -1,0 +1,39 @@
+---
+// src/layouts/Layout.astro
+import "../styles/global.css";
+
+interface Props {
+    title: string;
+    description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="description" content={description} />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <!-- Preconnect to Google Fonts for performance -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <title>{title}</title>
+    </head>
+    <body>
+        <!-- Background Glow Effect -->
+        <div class="bg-glow" style="top: -200px; left: -200px;"></div>
+
+        <main>
+            <slot />
+        </main>
+
+        <div
+            class="bg-glow"
+            style="bottom: -100px; right: -200px; background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);"
+        >
+        </div>
+    </body>
+</html>
